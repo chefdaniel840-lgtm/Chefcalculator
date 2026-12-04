@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B0B0C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
   <title>ChefCalculator — Escandallos y Costeo Gastronómico</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,36 +79,45 @@
       top: 0;
       z-index: 100;
       width: 100%;
-      background: rgba(11, 11, 12, 0.94);
+      padding-top: 0;
+      background: rgba(11, 11, 12, 0.96);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-gold);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Only reserve notch safe-area when opened as an installed PWA / standalone app */
+    @media all and (display-mode: standalone) {
+      header {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
     }
 
     .header-inner {
       max-width: 1200px;
       width: 100%;
+      height: 58px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .header-left {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex: 1 1 auto;
+      flex: 0 1 auto;
       min-width: 0;
-      overflow: hidden;
     }
 
     .menu-toggle-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       border: 1px solid rgba(200, 162, 74, 0.35);
       background: rgba(200, 162, 74, 0.08);
       color: var(--gold);
@@ -132,15 +141,15 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border: 1px solid var(--gold);
-      border-radius: 9px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -154,7 +163,7 @@
     }
 
     .brand-text h1 {
-      font-size: 1.18rem;
+      font-size: 1.1rem;
       font-weight: 600;
       color: #FFFFFF;
       line-height: 1.1;
@@ -164,9 +173,9 @@
     }
 
     .brand-text span {
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       color: var(--gold);
       display: block;
       margin-top: 2px;
@@ -175,10 +184,55 @@
       text-overflow: ellipsis;
     }
 
+    /* Desktop Web Navigation (Hidden on mobile/tablet, visible on web >= 960px) */
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 11px;
+    }
+
+    .desktop-nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #B4B4BC;
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .desktop-nav-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .desktop-nav-btn.active {
+      background: rgba(200, 162, 74, 0.16);
+      border-color: rgba(200, 162, 74, 0.4);
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
     header .currency-select {
       width: auto;
-      min-width: 88px;
-      max-width: 120px;
+      min-width: 86px;
+      max-width: 118px;
+      height: 36px;
       appearance: none;
       -webkit-appearance: none;
       background-color: var(--bg-elevated);
@@ -188,8 +242,8 @@
       color: #FFFFFF;
       border: 1px solid var(--border-gold);
       border-radius: 9px;
-      padding: 8px 28px 8px 11px;
-      font-size: 0.82rem;
+      padding: 0 28px 0 11px;
+      font-size: 0.8rem;
       font-weight: 600;
       font-family: 'Inter', sans-serif;
       cursor: pointer;
@@ -198,8 +252,29 @@
       transition: border-color 0.2s, background-color 0.2s;
     }
 
-    .currency-select:focus {
+    header .currency-select:hover,
+    header .currency-select:focus {
       border-color: var(--gold-light);
+      background-color: #25252A;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        height: 64px;
+        padding: 0 24px;
+      }
+      .brand-text h1 {
+        font-size: 1.22rem;
+      }
+      .brand-text span {
+        font-size: 0.62rem;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .desktop-nav {
+        display: flex;
+      }
     }
 
     /* ==================== LEFT SLIDE-OUT DRAWER ==================== */
@@ -541,16 +616,16 @@
     }
 
     @media (min-width: 768px) {
-      input[type="text"],
-      input[type="number"],
-      select,
-      textarea {
+      main input[type="text"],
+      main input[type="number"],
+      main select,
+      main textarea {
         font-size: 0.92rem;
         padding: 10px 12px;
       }
     }
 
-    select {
+    main select {
       appearance: none;
       -webkit-appearance: none;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236A6A72' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
@@ -930,6 +1005,34 @@
       margin-bottom: 18px;
     }
 
+    /* ==================== SCALER PRESETS ==================== */
+    .preset-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .preset-btn {
+      flex: 1 1 56px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-input);
+      background: #FAF9F5;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out);
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      background: var(--bg-black);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
     /* ==================== TOAST ==================== */
     .toast {
       position: fixed;
@@ -1048,16 +1151,26 @@
         </div>
       </div>
 
-      <select id="currencySelect" class="currency-select" aria-label="Seleccionar moneda">
-        <option value="USD">USD ($)</option>
-        <option value="EUR">EUR (€)</option>
-        <option value="VES">VES (Bs.)</option>
-        <option value="MXN">MXN ($)</option>
-        <option value="COP">COP ($)</option>
-        <option value="ARS">ARS ($)</option>
-        <option value="CLP">CLP ($)</option>
-        <option value="PEN">PEN (S/)</option>
-      </select>
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button type="button" class="desktop-nav-btn active" data-tab="calculator">Calculadora</button>
+        <button type="button" class="desktop-nav-btn" data-tab="pantry">Despensa</button>
+        <button type="button" class="desktop-nav-btn" data-tab="recipes">Mis Recetas</button>
+        <button type="button" class="desktop-nav-btn" data-tab="breakeven">Equilibrio</button>
+        <button type="button" class="desktop-nav-btn" data-tab="scaler">Conversor</button>
+      </nav>
+
+      <div class="header-right">
+        <select id="currencySelect" class="currency-select" aria-label="Seleccionar moneda">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="VES">VES (Bs.)</option>
+          <option value="MXN">MXN ($)</option>
+          <option value="COP">COP ($)</option>
+          <option value="ARS">ARS ($)</option>
+          <option value="CLP">CLP ($)</option>
+          <option value="PEN">PEN (S/)</option>
+        </select>
+      </div>
     </div>
   </header>
 
@@ -1130,6 +1243,30 @@
             </span>
             <span class="drawer-pill num" id="badgeRecipesCount">0</span>
           </button>
+
+          <button type="button" class="drawer-item" data-tab="breakeven">
+            <span class="drawer-item-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="20" x2="12" y2="10"></line>
+                <line x1="18" y1="20" x2="18" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="16"></line>
+              </svg>
+              <span>Punto de Equilibrio</span>
+            </span>
+            <span class="drawer-pill num" id="badgeFixedCount">0</span>
+          </button>
+
+          <button type="button" class="drawer-item" data-tab="scaler">
+            <span class="drawer-item-left">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"></polyline>
+                <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                <polyline points="7 23 3 19 7 15"></polyline>
+                <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+              </svg>
+              <span>Conversor de Recetas</span>
+            </span>
+          </button>
         </nav>
       </div>
 
@@ -1162,7 +1299,7 @@
 
     <div class="drawer-footer">
       <span><span class="status-dot"></span>Guardado local activo</span>
-      <span>v2.1</span>
+      <span>v2.4</span>
     </div>
   </aside>
 
@@ -1498,6 +1635,248 @@
       </div>
     </section>
 
+
+    <!-- TAB 4: FIXED COSTS & BREAK-EVEN -->
+    <section id="tab-breakeven" class="tab-panel">
+      <div class="grid-2">
+
+        <!-- Left Column: Fixed Costs Manager -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Costos Fijos Mensuales</h3>
+              <span class="badge num" id="fixedTotalBadge">$0,00 / mes</span>
+            </div>
+
+            <input type="hidden" id="fcEditId" />
+            <div class="form-grid">
+              <div class="form-group span-2">
+                <label for="fcName">Concepto del Gasto Fijo</label>
+                <input type="text" id="fcName" placeholder="Ej. Alquiler, Electricidad, Internet, Nómina..." />
+              </div>
+              <div class="form-group">
+                <label for="fcCategory">Categoría</label>
+                <select id="fcCategory">
+                  <option value="Alquiler / Local">Alquiler / Local</option>
+                  <option value="Servicios (Luz/Gas/Agua)">Servicios (Luz/Gas/Agua)</option>
+                  <option value="Personal / Nómina">Personal / Nómina</option>
+                  <option value="Marketing y Redes">Marketing y Redes</option>
+                  <option value="Suscripciones / Apps">Suscripciones / Apps</option>
+                  <option value="Otros Fijos">Otros Fijos</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fcAmount">Monto Mensual</label>
+                <input type="number" id="fcAmount" min="0" step="any" placeholder="Ej. 150" />
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+              <button type="button" class="btn btn-black" id="btnSaveFixedCost" style="flex:1;">+ Agregar Costo Fijo</button>
+              <button type="button" class="btn btn-outline" id="btnCancelFixedCost" style="display:none;">Cancelar</button>
+            </div>
+
+            <div class="ing-list" id="fixedCostsList">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Break-Even Calculator -->
+        <div>
+          <div class="card card-dark">
+            <div class="card-header">
+              <h3 class="card-title">Cálculo de Punto de Equilibrio</h3>
+            </div>
+
+            <div class="metric-hero">
+              <div class="label">Unidades Mensuales para Equilibrar</div>
+              <div class="value num" id="beUnitsMonth">0</div>
+              <div class="sub num" id="beUnitsDaySub">0 unidades / día · Ventas: $0,00</div>
+            </div>
+
+            <div class="mode-toggle" style="background: rgba(255,255,255,0.08); margin-bottom: 16px;">
+              <button type="button" id="beModeRecipeBtn" class="active" style="color:#D4D4D8;">Usar Receta Guardada</button>
+              <button type="button" id="beModeManualBtn" style="color:#D4D4D8;">Ingreso Manual</button>
+            </div>
+
+            <!-- Recipe Mode -->
+            <div id="beRecipeBox" class="form-group" style="margin-bottom: 14px;">
+              <label for="beSelectRecipe">Seleccionar Receta</label>
+              <select id="beSelectRecipe"></select>
+            </div>
+
+            <!-- Manual Mode -->
+            <div id="beManualBox" class="form-grid-2" style="display:none;">
+              <div class="form-group">
+                <label for="beManualPrice">Precio Venta Unit.</label>
+                <input type="number" id="beManualPrice" min="0" step="any" placeholder="Ej. 10.00" />
+              </div>
+              <div class="form-group">
+                <label for="beManualVarCost">Costo Variable Unit.</label>
+                <input type="number" id="beManualVarCost" min="0" step="any" placeholder="Ej. 4.00" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="beWorkDays">Días Laborales / Mes</label>
+                <input type="number" id="beWorkDays" min="1" max="31" step="1" value="26" />
+              </div>
+              <div class="form-group">
+                <label for="beProfitGoal">Meta Ganancia Mes (Opc.)</label>
+                <input type="number" id="beProfitGoal" min="0" step="any" value="0" placeholder="Ej. 500" />
+              </div>
+            </div>
+
+            <div id="beWarning" style="display:none; background:rgba(220,38,38,0.16); border:1px solid rgba(220,38,38,0.4); color:#FCA5A5; padding:10px 12px; border-radius:9px; font-size:0.82rem; margin-bottom:14px;">
+              El precio de venta debe ser mayor al costo variable unitario para alcanzar el punto de equilibrio.
+            </div>
+
+            <div class="summary-row">
+              <span>Total Costos Fijos Mensuales</span>
+              <span class="num" id="beResFixedTotal">$0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Precio de Venta Unitario (sin IVA)</span>
+              <span class="num" id="beResPrice">$0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Costo Variable Unitario (Insumos)</span>
+              <span class="num" id="beResVarCost">$0,00</span>
+            </div>
+            <div class="summary-row highlight">
+              <span>Margen de Contribución Unitario</span>
+              <span class="num" id="beResContrib">$0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Ventas Mensuales de Equilibrio</span>
+              <span class="num" id="beResSalesMonth">$0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Ventas Diarias de Equilibrio</span>
+              <span class="num" id="beResSalesDay">$0,00</span>
+            </div>
+            <div class="summary-row highlight" id="beGoalRow" style="display:none;">
+              <span>Unidades para Meta de Ganancia</span>
+              <span class="num" id="beResGoalUnits">0 unid.</span>
+            </div>
+            <div class="summary-row" id="beGoalSalesRow" style="display:none;">
+              <span>Ventas para Meta de Ganancia</span>
+              <span class="num" id="beResGoalSales">$0,00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- TAB 5: RECIPE SCALER / CONVERTER -->
+    <section id="tab-scaler" class="tab-panel">
+      <div class="grid-2">
+
+        <!-- Left Column: Controls & Scaled Ingredients -->
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Configurar Escala</h3>
+              <span class="badge num" id="scFactorBadge">1,00x</span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label for="scSelectRecipe">Seleccionar Receta</label>
+              <select id="scSelectRecipe"></select>
+            </div>
+
+            <div class="mode-toggle">
+              <button type="button" id="scModePortionsBtn" class="active">Por Porciones</button>
+              <button type="button" id="scModeFactorBtn">Por Multiplicador</button>
+            </div>
+
+            <!-- Portions Mode -->
+            <div id="scPortionsBox" class="form-grid-2">
+              <div class="form-group">
+                <label for="scOrigPortions">Porciones Originales</label>
+                <input type="number" id="scOrigPortions" disabled style="background:#F2F1EC; color:var(--text-muted);" />
+              </div>
+              <div class="form-group">
+                <label for="scTargetPortions">Porciones Deseadas</label>
+                <input type="number" id="scTargetPortions" min="0.5" step="any" value="10" />
+              </div>
+            </div>
+
+            <!-- Factor Mode -->
+            <div id="scFactorBox" class="form-group" style="display:none; margin-bottom: 14px;">
+              <label for="scTargetFactor">Factor Multiplicador (Ej. 0.5, 2, 3.5)</label>
+              <input type="number" id="scTargetFactor" min="0.05" step="any" value="1" />
+            </div>
+
+            <div style="font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:8px;">Accesos Rápidos</div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn num" data-factor="0.5">0.5x</button>
+              <button type="button" class="preset-btn num active" data-factor="1">1x</button>
+              <button type="button" class="preset-btn num" data-factor="1.5">1.5x</button>
+              <button type="button" class="preset-btn num" data-factor="2">2x</button>
+              <button type="button" class="preset-btn num" data-factor="3">3x</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Ingredientes Convertidos</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="btnCopyScaled">Copiar Lista</button>
+            </div>
+
+            <div class="ing-list" id="scIngredientsList">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Scaled Financial Summary -->
+        <div>
+          <div class="card card-dark">
+            <div class="card-header">
+              <h3 class="card-title">Resumen de Producción</h3>
+            </div>
+
+            <div class="metric-hero">
+              <div class="label">Costo Total de Producción Escalada</div>
+              <div class="value num" id="scResTotalCost">$0,00</div>
+              <div class="sub num" id="scResPortionsSub">0 porciones · Factor 1,00x</div>
+            </div>
+
+            <div class="summary-row">
+              <span>Costo de Ingredientes (con merma)</span>
+              <span class="num" id="scResIngCost">$0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Costos Fijos / Indirectos</span>
+              <span class="num" id="scResFixedCost">$0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Costo por Porción</span>
+              <span class="num" id="scResCostPortion">$0,00</span>
+            </div>
+            <div class="summary-row">
+              <span>Precio de Venta Total (con IVA)</span>
+              <span class="num" id="scResTotalPrice">$0,00</span>
+            </div>
+            <div class="summary-row highlight">
+              <span>Ganancia Neta Estimada</span>
+              <span class="num" id="scResNetProfit">$0,00</span>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
+              <button type="button" class="btn btn-gold btn-full" id="btnLoadScaledInCalc">Cargar en Calculadora</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
   <!-- Executive Print View -->
@@ -1540,6 +1919,14 @@
       recipes: {
         title: 'Mis Recetas Guardadas',
         subtitle: 'Consulta, duplica o respalda tu recetario completo'
+      },
+      breakeven: {
+        title: 'Costos Fijos y Punto de Equilibrio',
+        subtitle: 'Calcula cuántas unidades necesitas vender para cubrir tus gastos'
+      },
+      scaler: {
+        title: 'Conversor de Recetas',
+        subtitle: 'Aumenta o disminuye cantidades y costos proporcionalmente'
       }
     };
 
@@ -1583,9 +1970,12 @@
       currency: 'USD',
       pantry: [],
       recipes: [],
+      fixedCosts: [],
       currentRecipeId: null,
       currentItems: [],
-      addMode: 'pantry'
+      addMode: 'pantry',
+      beMode: 'recipe',
+      scMode: 'portions'
     };
 
     const STORAGE_KEY = 'chefcalculator_data_v2';
@@ -1599,13 +1989,16 @@
           state.currency = parsed.currency || 'USD';
           state.pantry = Array.isArray(parsed.pantry) && parsed.pantry.length ? parsed.pantry : [...DEFAULT_PANTRY];
           state.recipes = Array.isArray(parsed.recipes) ? parsed.recipes : [...DEFAULT_RECIPES];
+          state.fixedCosts = Array.isArray(parsed.fixedCosts) ? parsed.fixedCosts : [];
         } catch (e) {
           state.pantry = [...DEFAULT_PANTRY];
           state.recipes = [...DEFAULT_RECIPES];
+          state.fixedCosts = [];
         }
       } else {
         state.pantry = [...DEFAULT_PANTRY];
         state.recipes = [...DEFAULT_RECIPES];
+        state.fixedCosts = [];
       }
       saveState();
     }
@@ -1614,7 +2007,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         currency: state.currency,
         pantry: state.pantry,
-        recipes: state.recipes
+        recipes: state.recipes,
+        fixedCosts: state.fixedCosts
       }));
       updateDrawerBadges();
     }
@@ -1622,6 +2016,8 @@
     function updateDrawerBadges() {
       document.getElementById('badgePantryCount').textContent = state.pantry.length;
       document.getElementById('badgeRecipesCount').textContent = state.recipes.length;
+      const fcBadge = document.getElementById('badgeFixedCount');
+      if (fcBadge) fcBadge.textContent = state.fixedCosts.length;
     }
 
     function fmtMoney(val) {
@@ -1964,7 +2360,7 @@
     }
 
     function switchTab(tabName) {
-      document.querySelectorAll('.drawer-item[data-tab]').forEach(b => {
+      document.querySelectorAll('.drawer-item[data-tab], .desktop-nav-btn[data-tab]').forEach(b => {
         b.classList.toggle('active', b.dataset.tab === tabName);
       });
       document.querySelectorAll('.tab-panel').forEach(p => {
@@ -1976,12 +2372,14 @@
       }
       if (tabName === 'recipes') renderRecipes();
       if (tabName === 'pantry') renderPantry();
+      if (tabName === 'breakeven') { renderFixedCosts(); populateBreakEvenRecipes(); updateBreakEvenUI(); }
+      if (tabName === 'scaler') { populateScalerRecipes(); updateScalerUI(); }
       closeDrawer();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // --- Event Listeners ---
-    document.querySelectorAll('.drawer-item[data-tab]').forEach(btn => {
+    document.querySelectorAll('.drawer-item[data-tab], .desktop-nav-btn[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
@@ -1991,6 +2389,9 @@
       renderRecIngredients();
       renderPantry();
       renderRecipes();
+      renderFixedCosts();
+      updateBreakEvenUI();
+      updateScalerUI();
       showToast(`Moneda cambiada a ${state.currency}`);
     });
 
@@ -2141,7 +2542,8 @@
         exportedAt: today,
         currency: state.currency,
         pantry: state.pantry,
-        recipes: state.recipes
+        recipes: state.recipes,
+        fixedCosts: state.fixedCosts
       }, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2161,6 +2563,7 @@
           const data = JSON.parse(ev.target.result);
           if (Array.isArray(data.pantry)) state.pantry = data.pantry;
           if (Array.isArray(data.recipes)) state.recipes = data.recipes;
+          if (Array.isArray(data.fixedCosts)) state.fixedCosts = data.fixedCosts;
           if (data.currency && CURRENCIES[data.currency]) state.currency = data.currency;
           saveState();
           document.getElementById('currencySelect').value = state.currency;
@@ -2238,10 +2641,412 @@
     document.getElementById('btnPrintSheet').addEventListener('click', printExecutiveSheet);
     document.getElementById('drawerPrintSheet').addEventListener('click', printExecutiveSheet);
 
+
+    // --- Fixed Costs & Break-Even Logic ---
+    function getTotalFixedCosts() {
+      return state.fixedCosts.reduce((sum, fc) => sum + (parseFloat(fc.amount) || 0), 0);
+    }
+
+    function renderFixedCosts() {
+      const list = document.getElementById('fixedCostsList');
+      const total = getTotalFixedCosts();
+      document.getElementById('fixedTotalBadge').textContent = `${fmtMoney(total)} / mes`;
+
+      if (!state.fixedCosts.length) {
+        list.innerHTML = `<div class="empty-state">Agrega tus gastos fijos mensuales (alquiler, servicios, nómina, publicidad) para calcular tu punto de equilibrio.</div>`;
+        updateBreakEvenUI();
+        return;
+      }
+
+      list.innerHTML = state.fixedCosts.map(fc => `
+        <div class="ing-row">
+          <div class="ing-main">
+            <div class="ing-name">${escapeHtml(fc.name)}</div>
+            <div class="ing-meta">
+              <span class="ing-chip">${escapeHtml(fc.category)}</span>
+            </div>
+          </div>
+          <div class="ing-cost num">${fmtMoney(fc.amount)}</div>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="editFixedCost('${fc.id}')" style="padding:5px 9px;">✎</button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" onclick="deleteFixedCost('${fc.id}')" aria-label="Eliminar">✕</button>
+          </div>
+        </div>
+      `).join('');
+      updateBreakEvenUI();
+    }
+
+    window.editFixedCost = function(id) {
+      const fc = state.fixedCosts.find(x => x.id === id);
+      if (!fc) return;
+      document.getElementById('fcEditId').value = fc.id;
+      document.getElementById('fcName').value = fc.name;
+      document.getElementById('fcCategory').value = fc.category;
+      document.getElementById('fcAmount').value = fc.amount;
+      document.getElementById('btnSaveFixedCost').textContent = 'Actualizar Costo Fijo';
+      document.getElementById('btnCancelFixedCost').style.display = 'inline-flex';
+    };
+
+    window.deleteFixedCost = function(id) {
+      if (!confirm('¿Eliminar este costo fijo?')) return;
+      state.fixedCosts = state.fixedCosts.filter(x => x.id !== id);
+      saveState();
+      renderFixedCosts();
+      showToast('Costo fijo eliminado');
+    };
+
+    document.getElementById('btnSaveFixedCost').addEventListener('click', () => {
+      const editId = document.getElementById('fcEditId').value;
+      const name = document.getElementById('fcName').value.trim();
+      const category = document.getElementById('fcCategory').value;
+      const amount = parseFloat(document.getElementById('fcAmount').value);
+
+      if (!name || isNaN(amount) || amount < 0) {
+        return showToast('Ingresa un concepto y monto válido');
+      }
+
+      if (editId) {
+        const idx = state.fixedCosts.findIndex(x => x.id === editId);
+        if (idx >= 0) state.fixedCosts[idx] = { id: editId, name, category, amount };
+      } else {
+        state.fixedCosts.unshift({ id: 'fc-' + Date.now(), name, category, amount });
+      }
+
+      document.getElementById('fcEditId').value = '';
+      document.getElementById('fcName').value = '';
+      document.getElementById('fcAmount').value = '';
+      document.getElementById('btnSaveFixedCost').textContent = '+ Agregar Costo Fijo';
+      document.getElementById('btnCancelFixedCost').style.display = 'none';
+
+      saveState();
+      renderFixedCosts();
+      showToast('Costo fijo guardado');
+    });
+
+    document.getElementById('btnCancelFixedCost').addEventListener('click', () => {
+      document.getElementById('fcEditId').value = '';
+      document.getElementById('fcName').value = '';
+      document.getElementById('fcAmount').value = '';
+      document.getElementById('btnSaveFixedCost').textContent = '+ Agregar Costo Fijo';
+      document.getElementById('btnCancelFixedCost').style.display = 'none';
+    });
+
+    function populateBreakEvenRecipes() {
+      const sel = document.getElementById('beSelectRecipe');
+      const currentVal = sel.value;
+      if (!state.recipes.length) {
+        sel.innerHTML = `<option value="">Sin recetas guardadas</option>`;
+        return;
+      }
+      sel.innerHTML = state.recipes.map(r => `<option value="${r.id}">${escapeHtml(r.name)} (${r.portions} porc.)</option>`).join('');
+      if (currentVal && state.recipes.some(r => r.id === currentVal)) {
+        sel.value = currentVal;
+      }
+    }
+
+    function getRecipeUnitMetrics(recipe) {
+      const portions = Math.max(1, parseInt(recipe.portions) || 1);
+      const ingCost = (recipe.items || []).reduce((s, it) => s + calcItemCost(it), 0);
+      const varCostPerUnit = ingCost / portions;
+      const totalCostWithFixed = ingCost * (1 + (recipe.fixedPct || 0) / 100);
+      let basePriceTotal = recipe.method === 'markup'
+        ? totalCostWithFixed * (1 + (recipe.targetPct || 0) / 100)
+        : totalCostWithFixed / (1 - Math.min(99, recipe.targetPct || 0) / 100);
+      const pricePerUnit = basePriceTotal / portions;
+      return { pricePerUnit, varCostPerUnit };
+    }
+
+    function updateBreakEvenUI() {
+      const totalFixed = getTotalFixedCosts();
+      const workDays = Math.max(1, parseInt(document.getElementById('beWorkDays').value) || 26);
+      const profitGoal = Math.max(0, parseFloat(document.getElementById('beProfitGoal').value) || 0);
+
+      let unitPrice = 0;
+      let unitVarCost = 0;
+
+      if (state.beMode === 'recipe') {
+        const recId = document.getElementById('beSelectRecipe').value;
+        const r = state.recipes.find(x => x.id === recId);
+        if (r) {
+          const m = getRecipeUnitMetrics(r);
+          unitPrice = m.pricePerUnit;
+          unitVarCost = m.varCostPerUnit;
+        }
+      } else {
+        unitPrice = Math.max(0, parseFloat(document.getElementById('beManualPrice').value) || 0);
+        unitVarCost = Math.max(0, parseFloat(document.getElementById('beManualVarCost').value) || 0);
+      }
+
+      const contribMargin = unitPrice - unitVarCost;
+      const warningEl = document.getElementById('beWarning');
+
+      document.getElementById('beResFixedTotal').textContent = fmtMoney(totalFixed);
+      document.getElementById('beResPrice').textContent = fmtMoney(unitPrice);
+      document.getElementById('beResVarCost').textContent = fmtMoney(unitVarCost);
+      document.getElementById('beResContrib').textContent = fmtMoney(contribMargin);
+
+      if (contribMargin <= 0) {
+        warningEl.style.display = (unitPrice > 0 || unitVarCost > 0) ? 'block' : 'none';
+        document.getElementById('beUnitsMonth').textContent = '0';
+        document.getElementById('beUnitsDaySub').textContent = `0 unidades / día · Ventas: ${fmtMoney(0)}`;
+        document.getElementById('beResSalesMonth').textContent = fmtMoney(0);
+        document.getElementById('beResSalesDay').textContent = fmtMoney(0);
+        document.getElementById('beGoalRow').style.display = 'none';
+        document.getElementById('beGoalSalesRow').style.display = 'none';
+        return;
+      }
+
+      warningEl.style.display = 'none';
+      const unitsMonth = totalFixed > 0 ? Math.ceil(totalFixed / contribMargin) : 0;
+      const unitsDay = unitsMonth / workDays;
+      const salesMonth = unitsMonth * unitPrice;
+      const salesDay = salesMonth / workDays;
+
+      document.getElementById('beUnitsMonth').textContent = unitsMonth.toLocaleString('es-ES');
+      document.getElementById('beUnitsDaySub').textContent = `${unitsDay.toFixed(1)} unidades / día · Ventas: ${fmtMoney(salesMonth)}`;
+      document.getElementById('beResSalesMonth').textContent = fmtMoney(salesMonth);
+      document.getElementById('beResSalesDay').textContent = fmtMoney(salesDay);
+
+      if (profitGoal > 0) {
+        const goalUnits = Math.ceil((totalFixed + profitGoal) / contribMargin);
+        const goalSales = goalUnits * unitPrice;
+        document.getElementById('beGoalRow').style.display = 'flex';
+        document.getElementById('beGoalSalesRow').style.display = 'flex';
+        document.getElementById('beResGoalUnits').textContent = `${goalUnits.toLocaleString('es-ES')} unid. (${(goalUnits / workDays).toFixed(1)}/día)`;
+        document.getElementById('beResGoalSales').textContent = fmtMoney(goalSales);
+      } else {
+        document.getElementById('beGoalRow').style.display = 'none';
+        document.getElementById('beGoalSalesRow').style.display = 'none';
+      }
+    }
+
+    document.getElementById('beModeRecipeBtn').addEventListener('click', () => {
+      state.beMode = 'recipe';
+      document.getElementById('beModeRecipeBtn').classList.add('active');
+      document.getElementById('beModeManualBtn').classList.remove('active');
+      document.getElementById('beRecipeBox').style.display = 'flex';
+      document.getElementById('beManualBox').style.display = 'none';
+      updateBreakEvenUI();
+    });
+
+    document.getElementById('beModeManualBtn').addEventListener('click', () => {
+      state.beMode = 'manual';
+      document.getElementById('beModeManualBtn').classList.add('active');
+      document.getElementById('beModeRecipeBtn').classList.remove('active');
+      document.getElementById('beRecipeBox').style.display = 'none';
+      document.getElementById('beManualBox').style.display = 'grid';
+      updateBreakEvenUI();
+    });
+
+    ['beSelectRecipe', 'beManualPrice', 'beManualVarCost', 'beWorkDays', 'beProfitGoal'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateBreakEvenUI);
+      document.getElementById(id).addEventListener('change', updateBreakEvenUI);
+    });
+
+
+    // --- Recipe Scaler / Converter Logic ---
+    function fmtQty(val) {
+      const n = isFinite(val) ? val : 0;
+      if (Number.isInteger(n)) return n.toLocaleString('es-ES');
+      return parseFloat(n.toFixed(2)).toLocaleString('es-ES', { maximumFractionDigits: 2 });
+    }
+
+    function populateScalerRecipes() {
+      const sel = document.getElementById('scSelectRecipe');
+      const prev = sel.value;
+      if (!state.recipes.length) {
+        sel.innerHTML = `<option value="">Sin recetas guardadas</option>`;
+        return;
+      }
+      sel.innerHTML = state.recipes.map(r => `<option value="${r.id}">${escapeHtml(r.name)} (${r.portions} porc.)</option>`).join('');
+      if (prev && state.recipes.some(r => r.id === prev)) {
+        sel.value = prev;
+      }
+      syncScalerRecipeDefaults();
+    }
+
+    function syncScalerRecipeDefaults() {
+      const recId = document.getElementById('scSelectRecipe').value;
+      const r = state.recipes.find(x => x.id === recId);
+      if (!r) return;
+      const orig = Math.max(1, parseFloat(r.portions) || 1);
+      document.getElementById('scOrigPortions').value = orig;
+      document.getElementById('scTargetPortions').value = orig;
+      document.getElementById('scTargetFactor').value = 1;
+      highlightPreset(1);
+    }
+
+    function highlightPreset(factor) {
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const f = parseFloat(btn.dataset.factor);
+        btn.classList.toggle('active', Math.abs(f - factor) < 0.001);
+      });
+    }
+
+    function getScalerFactorAndRecipe() {
+      const recId = document.getElementById('scSelectRecipe').value;
+      const r = state.recipes.find(x => x.id === recId);
+      if (!r) return { recipe: null, factor: 1, newPortions: 0 };
+
+      const origPortions = Math.max(1, parseFloat(r.portions) || 1);
+      let factor = 1;
+      if (state.scMode === 'portions') {
+        const targetP = Math.max(0.01, parseFloat(document.getElementById('scTargetPortions').value) || origPortions);
+        factor = targetP / origPortions;
+      } else {
+        factor = Math.max(0.01, parseFloat(document.getElementById('scTargetFactor').value) || 1);
+      }
+      const newPortions = origPortions * factor;
+      return { recipe: r, factor, newPortions };
+    }
+
+    function updateScalerUI() {
+      const { recipe, factor, newPortions } = getScalerFactorAndRecipe();
+      const list = document.getElementById('scIngredientsList');
+      document.getElementById('scFactorBadge').textContent = `${factor.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}x`;
+      highlightPreset(factor);
+
+      if (!recipe) {
+        list.innerHTML = `<div class="empty-state">Guarda al menos una receta en la Calculadora para poder escalarla aquí.</div>`;
+        return;
+      }
+
+      const scaledItems = (recipe.items || []).map(it => {
+        const newQty = (parseFloat(it.qty) || 0) * factor;
+        const origCost = calcItemCost(it);
+        const newCost = origCost * factor;
+        return { ...it, newQty, newCost };
+      });
+
+      if (!scaledItems.length) {
+        list.innerHTML = `<div class="empty-state">Esta receta no tiene ingredientes registrados.</div>`;
+      } else {
+        list.innerHTML = scaledItems.map(it => `
+          <div class="ing-row">
+            <div class="ing-main">
+              <div class="ing-name">${escapeHtml(it.name)}</div>
+              <div class="ing-meta num">
+                <span style="color:var(--gold-dark); font-weight:700;">${fmtQty(it.newQty)} ${it.unit}</span>
+                <span class="ing-chip">Antes: ${fmtQty(it.qty)} ${it.unit}</span>
+                ${it.waste > 0 ? `<span class="ing-chip">Merma ${it.waste}%</span>` : ''}
+              </div>
+            </div>
+            <div class="ing-cost num">${fmtMoney(it.newCost)}</div>
+          </div>
+        `).join('');
+      }
+
+      const ingCost = scaledItems.reduce((s, it) => s + it.newCost, 0);
+      const fixedCost = ingCost * ((recipe.fixedPct || 0) / 100);
+      const totalCost = ingCost + fixedCost;
+      const costPortion = totalCost / Math.max(0.01, newPortions);
+
+      let basePrice = recipe.method === 'markup'
+        ? totalCost * (1 + (recipe.targetPct || 0) / 100)
+        : totalCost / (1 - Math.min(99, recipe.targetPct || 0) / 100);
+      const totalPrice = basePrice * (1 + (recipe.taxPct || 0) / 100);
+      const netProfit = basePrice - totalCost;
+
+      document.getElementById('scResTotalCost').textContent = fmtMoney(totalCost);
+      document.getElementById('scResPortionsSub').textContent = `${fmtQty(newPortions)} porciones · Factor ${factor.toFixed(2)}x`;
+      document.getElementById('scResIngCost').textContent = fmtMoney(ingCost);
+      document.getElementById('scResFixedCost').textContent = fmtMoney(fixedCost);
+      document.getElementById('scResCostPortion').textContent = fmtMoney(costPortion);
+      document.getElementById('scResTotalPrice').textContent = fmtMoney(totalPrice);
+      document.getElementById('scResNetProfit').textContent = fmtMoney(netProfit);
+    }
+
+    document.getElementById('scSelectRecipe').addEventListener('change', () => {
+      syncScalerRecipeDefaults();
+      updateScalerUI();
+    });
+
+    document.getElementById('scModePortionsBtn').addEventListener('click', () => {
+      state.scMode = 'portions';
+      document.getElementById('scModePortionsBtn').classList.add('active');
+      document.getElementById('scModeFactorBtn').classList.remove('active');
+      document.getElementById('scPortionsBox').style.display = 'grid';
+      document.getElementById('scFactorBox').style.display = 'none';
+      updateScalerUI();
+    });
+
+    document.getElementById('scModeFactorBtn').addEventListener('click', () => {
+      state.scMode = 'factor';
+      document.getElementById('scModeFactorBtn').classList.add('active');
+      document.getElementById('scModePortionsBtn').classList.remove('active');
+      document.getElementById('scPortionsBox').style.display = 'none';
+      document.getElementById('scFactorBox').style.display = 'flex';
+      updateScalerUI();
+    });
+
+    document.getElementById('scTargetPortions').addEventListener('input', () => {
+      const orig = Math.max(1, parseFloat(document.getElementById('scOrigPortions').value) || 1);
+      const target = Math.max(0.01, parseFloat(document.getElementById('scTargetPortions').value) || orig);
+      document.getElementById('scTargetFactor').value = parseFloat((target / orig).toFixed(3));
+      updateScalerUI();
+    });
+
+    document.getElementById('scTargetFactor').addEventListener('input', () => {
+      const orig = Math.max(1, parseFloat(document.getElementById('scOrigPortions').value) || 1);
+      const factor = Math.max(0.01, parseFloat(document.getElementById('scTargetFactor').value) || 1);
+      document.getElementById('scTargetPortions').value = parseFloat((orig * factor).toFixed(2));
+      updateScalerUI();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const factor = parseFloat(btn.dataset.factor) || 1;
+        const orig = Math.max(1, parseFloat(document.getElementById('scOrigPortions').value) || 1);
+        document.getElementById('scTargetFactor').value = factor;
+        document.getElementById('scTargetPortions').value = parseFloat((orig * factor).toFixed(2));
+        updateScalerUI();
+      });
+    });
+
+    document.getElementById('btnCopyScaled').addEventListener('click', () => {
+      const { recipe, factor, newPortions } = getScalerFactorAndRecipe();
+      if (!recipe) return;
+      const lines = [
+        `*${recipe.name}* (${fmtQty(newPortions)} porciones — ${factor.toFixed(2)}x)`,
+        ...((recipe.items || []).map(it => `• ${it.name}: ${fmtQty((parseFloat(it.qty) || 0) * factor)} ${it.unit}`))
+      ];
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Lista escalada copiada')).catch(() => showToast('No se pudo copiar'));
+      } else {
+        showToast('Copiado no soportado en este navegador');
+      }
+    });
+
+    document.getElementById('btnLoadScaledInCalc').addEventListener('click', () => {
+      const { recipe, factor, newPortions } = getScalerFactorAndRecipe();
+      if (!recipe) return;
+      state.currentRecipeId = null; // Load as new unsaved batch so original isn't overwritten by accident
+      document.getElementById('recName').value = `${recipe.name} (${factor.toFixed(2)}x)`;
+      document.getElementById('recCategory').value = recipe.category || 'Repostería';
+      document.getElementById('recPortions').value = Math.max(1, Math.round(newPortions));
+      document.getElementById('recNotes').value = recipe.notes || '';
+      document.getElementById('paramFixedPct').value = recipe.fixedPct ?? 15;
+      document.getElementById('paramTaxPct').value = recipe.taxPct ?? 0;
+      document.getElementById('paramMethod').value = recipe.method || 'margin';
+      document.getElementById('paramTargetPct').value = recipe.targetPct ?? 50;
+      state.currentItems = (recipe.items || []).map(it => ({
+        ...it,
+        qty: parseFloat(((parseFloat(it.qty) || 0) * factor).toFixed(2)),
+        customCost: it.custom ? parseFloat(((parseFloat(it.customCost) || 0) * factor).toFixed(2)) : undefined
+      }));
+      renderRecIngredients();
+      switchTab('calculator');
+      showToast('Receta escalada cargada en Calculadora');
+    });
+
     // --- Init ---
     loadState();
     document.getElementById('currencySelect').value = state.currency;
     renderPantry();
+    renderFixedCosts();
+    populateBreakEvenRecipes();
+    populateScalerRecipes();
     if (state.recipes.length) {
       loadRecipe(state.recipes[0].id);
     } else {
